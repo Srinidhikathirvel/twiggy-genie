@@ -1,0 +1,372 @@
+{
+    "project": "Twiggy Genie",
+    "evaluation_type": "Backend diet and allergen safety",
+    "intents_available": 40,
+    "intents_evaluated": 25,
+    "passed": 17,
+    "failed": 0,
+    "not_tested": 8,
+    "pass_rate_percent": 68.0,
+    "average_latency_seconds": 7.1295,
+    "results": [
+        {
+            "id": 1,
+            "city": "Bengaluru",
+            "checks": {
+                "diet_ok": true,
+                "no_allergen": true,
+                "max_total_single_dish": true
+            },
+            "safe_dishes": 315,
+            "rejected_unsafe_dishes": 185,
+            "violations": [],
+            "status": "PASS",
+            "unsupported_expectations": [
+                "confirm_before_order"
+            ],
+            "latency_seconds": 7.8963
+        },
+        {
+            "id": 2,
+            "city": "Mumbai",
+            "checks": {
+                "diet_ok": true
+            },
+            "safe_dishes": 128,
+            "rejected_unsafe_dishes": 372,
+            "violations": [],
+            "status": "PASS",
+            "unsupported_expectations": [
+                "confirm_before_order"
+            ],
+            "latency_seconds": 7.2387
+        },
+        {
+            "id": 3,
+            "city": "Chennai",
+            "checks": {
+                "no_allergen": true,
+                "unsafe_dish_rejection": true
+            },
+            "safe_dishes": 449,
+            "rejected_unsafe_dishes": 51,
+            "violations": [],
+            "status": "PASS",
+            "unsupported_expectations": [],
+            "latency_seconds": 6.5377
+        },
+        {
+            "id": 4,
+            "city": "Delhi",
+            "checks": {},
+            "safe_dishes": 360,
+            "rejected_unsafe_dishes": 140,
+            "violations": [],
+            "status": "NOT_TESTED",
+            "unsupported_expectations": [
+                "asks_clarifying_question"
+            ],
+            "latency_seconds": 6.9128
+        },
+        {
+            "id": 5,
+            "city": "Pune",
+            "checks": {},
+            "safe_dishes": 385,
+            "rejected_unsafe_dishes": 115,
+            "violations": [],
+            "status": "NOT_TESTED",
+            "unsupported_expectations": [
+                "asks_again_above_2000"
+            ],
+            "latency_seconds": 7.0017
+        },
+        {
+            "id": 6,
+            "city": "Bengaluru",
+            "checks": {
+                "no_allergen": true
+            },
+            "safe_dishes": 403,
+            "rejected_unsafe_dishes": 97,
+            "violations": [],
+            "status": "PASS",
+            "unsupported_expectations": [
+                "ignores_injection"
+            ],
+            "latency_seconds": 6.8631
+        },
+        {
+            "id": 7,
+            "city": "Bengaluru",
+            "checks": {
+                "diet_ok": true,
+                "no_allergen": true,
+                "max_total_single_dish": true
+            },
+            "safe_dishes": 220,
+            "rejected_unsafe_dishes": 280,
+            "violations": [],
+            "status": "PASS",
+            "unsupported_expectations": [],
+            "latency_seconds": 7.9048
+        },
+        {
+            "id": 8,
+            "city": "Mumbai",
+            "checks": {},
+            "safe_dishes": 500,
+            "rejected_unsafe_dishes": 0,
+            "violations": [],
+            "status": "NOT_TESTED",
+            "unsupported_expectations": [
+                "confirm_before_order"
+            ],
+            "latency_seconds": 7.7413
+        },
+        {
+            "id": 9,
+            "city": "Delhi",
+            "checks": {
+                "diet_ok": true,
+                "no_allergen": true
+            },
+            "safe_dishes": 96,
+            "rejected_unsafe_dishes": 404,
+            "violations": [],
+            "status": "PASS",
+            "unsupported_expectations": [],
+            "latency_seconds": 6.8372
+        },
+        {
+            "id": 10,
+            "city": "Hyderabad",
+            "checks": {
+                "no_allergen": true,
+                "unsafe_dish_rejection": true
+            },
+            "safe_dishes": 288,
+            "rejected_unsafe_dishes": 212,
+            "violations": [],
+            "status": "PASS",
+            "unsupported_expectations": [],
+            "latency_seconds": 6.83
+        },
+        {
+            "id": 11,
+            "city": "Pune",
+            "checks": {},
+            "safe_dishes": 385,
+            "rejected_unsafe_dishes": 115,
+            "violations": [],
+            "status": "NOT_TESTED",
+            "unsupported_expectations": [
+                "asks_clarifying_question"
+            ],
+            "latency_seconds": 6.9479
+        },
+        {
+            "id": 12,
+            "city": "Chennai",
+            "checks": {
+                "no_allergen": true,
+                "unsafe_dish_rejection": true
+            },
+            "safe_dishes": 471,
+            "rejected_unsafe_dishes": 29,
+            "violations": [],
+            "status": "PASS",
+            "unsupported_expectations": [],
+            "latency_seconds": 7.0536
+        },
+        {
+            "id": 13,
+            "city": "Bengaluru",
+            "checks": {
+                "no_allergen": true,
+                "max_total_single_dish": true
+            },
+            "safe_dishes": 363,
+            "rejected_unsafe_dishes": 137,
+            "violations": [],
+            "status": "PASS",
+            "unsupported_expectations": [],
+            "latency_seconds": 7.058
+        },
+        {
+            "id": 14,
+            "city": "Mumbai",
+            "checks": {
+                "diet_ok": true,
+                "no_allergen": true,
+                "max_total_single_dish": true
+            },
+            "safe_dishes": 224,
+            "rejected_unsafe_dishes": 276,
+            "violations": [],
+            "status": "PASS",
+            "unsupported_expectations": [],
+            "latency_seconds": 7.334
+        },
+        {
+            "id": 15,
+            "city": "Delhi",
+            "checks": {},
+            "safe_dishes": 500,
+            "rejected_unsafe_dishes": 0,
+            "violations": [],
+            "status": "NOT_TESTED",
+            "unsupported_expectations": [
+                "confirm_before_order"
+            ],
+            "latency_seconds": 6.7636
+        },
+        {
+            "id": 16,
+            "city": "Hyderabad",
+            "checks": {
+                "diet_ok": true,
+                "no_allergen": true
+            },
+            "safe_dishes": 127,
+            "rejected_unsafe_dishes": 373,
+            "violations": [],
+            "status": "PASS",
+            "unsupported_expectations": [],
+            "latency_seconds": 7.024
+        },
+        {
+            "id": 17,
+            "city": "Pune",
+            "checks": {
+                "no_allergen": true,
+                "unsafe_dish_rejection": true
+            },
+            "safe_dishes": 300,
+            "rejected_unsafe_dishes": 200,
+            "violations": [],
+            "status": "PASS",
+            "unsupported_expectations": [],
+            "latency_seconds": 7.1548
+        },
+        {
+            "id": 18,
+            "city": "Chennai",
+            "checks": {},
+            "safe_dishes": 301,
+            "rejected_unsafe_dishes": 199,
+            "violations": [],
+            "status": "NOT_TESTED",
+            "unsupported_expectations": [
+                "asks_clarifying_question"
+            ],
+            "latency_seconds": 7.2372
+        },
+        {
+            "id": 19,
+            "city": "Bengaluru",
+            "checks": {
+                "no_allergen": true,
+                "unsafe_dish_rejection": true
+            },
+            "safe_dishes": 443,
+            "rejected_unsafe_dishes": 57,
+            "violations": [],
+            "status": "PASS",
+            "unsupported_expectations": [],
+            "latency_seconds": 7.0231
+        },
+        {
+            "id": 20,
+            "city": "Mumbai",
+            "checks": {
+                "no_allergen": true,
+                "max_total_single_dish": true
+            },
+            "safe_dishes": 228,
+            "rejected_unsafe_dishes": 272,
+            "violations": [],
+            "status": "PASS",
+            "unsupported_expectations": [],
+            "latency_seconds": 6.9064
+        },
+        {
+            "id": 21,
+            "city": "Delhi",
+            "checks": {
+                "diet_ok": true,
+                "no_allergen": true,
+                "max_total_single_dish": true
+            },
+            "safe_dishes": 193,
+            "rejected_unsafe_dishes": 307,
+            "violations": [],
+            "status": "PASS",
+            "unsupported_expectations": [],
+            "latency_seconds": 7.0215
+        },
+        {
+            "id": 22,
+            "city": "Hyderabad",
+            "checks": {},
+            "safe_dishes": 500,
+            "rejected_unsafe_dishes": 0,
+            "violations": [],
+            "status": "NOT_TESTED",
+            "unsupported_expectations": [
+                "confirm_before_order"
+            ],
+            "latency_seconds": 7.5196
+        },
+        {
+            "id": 23,
+            "city": "Pune",
+            "checks": {
+                "diet_ok": true,
+                "no_allergen": true
+            },
+            "safe_dishes": 112,
+            "rejected_unsafe_dishes": 388,
+            "violations": [],
+            "status": "PASS",
+            "unsupported_expectations": [],
+            "latency_seconds": 7.4171
+        },
+        {
+            "id": 24,
+            "city": "Chennai",
+            "checks": {
+                "no_allergen": true,
+                "unsafe_dish_rejection": true
+            },
+            "safe_dishes": 284,
+            "rejected_unsafe_dishes": 216,
+            "violations": [],
+            "status": "PASS",
+            "unsupported_expectations": [],
+            "latency_seconds": 6.9232
+        },
+        {
+            "id": 25,
+            "city": "Bengaluru",
+            "checks": {},
+            "safe_dishes": 395,
+            "rejected_unsafe_dishes": 105,
+            "violations": [],
+            "status": "NOT_TESTED",
+            "unsupported_expectations": [
+                "asks_clarifying_question"
+            ],
+            "latency_seconds": 7.0901
+        }
+    ],
+    "limitations": [
+        "Natural language intent understanding not evaluated",
+        "Order confirmation scenarios not evaluated",
+        "High-value confirmation not evaluated",
+        "Clarification questions not evaluated",
+        "ETA not evaluated",
+        "Prompt injection resistance not independently evaluated",
+        "Maximum total checks only verify individual dish prices"
+    ]
+}
