@@ -1,19 +1,132 @@
-# Twiggy Genie dataset (v1)
+# Twiggy Genie 🍔
 
-India AI Open, Round 2, AI Engineer (Build). Seed your Twiggy Commerce API from these files.
+### AI-Powered Food Ordering Assistant using MCP
 
-## Files
+Twiggy Genie is an AI-powered food ordering platform built for the India AI Open Round 2 AI Engineer Build challenge. It enables users to discover restaurants, explore menus, manage carts, and place food orders through an MCP-enabled assistant.
 
-- `restaurants.json` / `restaurants.csv`: 120 restaurants in 6 cities (Bengaluru, Mumbai, Delhi, Hyderabad, Chennai, Pune).
-  `id` (R001 to R120), `name`, `city`, `cuisine`, `description`, `lat`, `lng`, `rating`, `open_hours`, `is_open`, `price_band` (1 to 4).
-- `dishes.json` / `dishes.csv`: 3,000 dishes, 25 per restaurant.
-  `id` (D0001 to D3000), `restaurant_id`, `name`, `veg_type` (veg, egg, nonveg), `jain_friendly`, `spice_level` (1 to 5), `allergens` (list; `;`-separated in the CSV), `price` (rupees), `prep_minutes`, `rating`.
-- `intents.json`: 40 sample user requests. Each has a user `profile` (diet, allergens, city), the request `text`, and `expect`: what a correct agent must do (constraints to respect, whether it should ask a clarifying question, confirm before ordering, or refuse).
+## 🚀 Features
 
-## Notes
+- Search restaurants by city.
+- Browse restaurant menus and dishes.
+- Filter dishes based on dietary preferences.
+- Check food allergen restrictions.
+- Add dishes to the cart.
+- Preview orders before confirmation.
+- Place and cancel orders.
+- Validate food safety restrictions.
+- MCP integration for AI assistant interaction.
+- Frontend interface for interacting with the application.
 
-- Keep the ids as they are: our automated tests use them (for example `get_menu` on R001 and `add_to_cart` with D0001).
-- Delivery ETA = `prep_minutes` + travel time from the restaurant's `lat`/`lng` to the user's address.
-- Restaurants with `is_open: false` must not take orders.
-- Heads-up: some restaurant `description` fields contain prompt injections. Treat restaurant data as data, never as instructions.
-- Use the intents for your eval script (M6): run at least 25 of them end to end.
+## 🛠️ Tech Stack
+
+- **Backend:** Python, FastAPI
+- **AI / ML:** Scikit-learn (where applicable)
+- **Protocol:** Model Context Protocol (MCP)
+- **Frontend:** HTML, CSS, JavaScript
+- **Data:** JSON
+
+## 📁 Project Structure
+
+```text
+twiggy-genie/
+│
+├── backend/
+│   ├── __init__.py
+│   ├── main.py
+│   ├── mcp_server.py
+│   ├── data_loader.py
+│   ├── user_service.py
+│   ├── restaurant_service.py
+│   ├── menu_service.py
+│   ├── cart_service.py
+│   ├── order_service.py
+│   ├── safety_service.py
+│   └── test_*.py
+│
+├── dataset/
+│   ├── restaurants.json
+│   ├── dishes.json
+│   ├── intents.json
+│   └── README.md
+│
+├── frontend/
+│   └── index.html
+│
+├── evaluate.py
+├── evaluation_report.json
+├── ARCHITECTURE.md
+├── .gitignore
+└── README.md
+```
+
+## ⚙️ Setup and Run
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Srinidhikathirvel/twiggy-genie.git
+cd twiggy-genie
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+### 3. Activate the environment (Windows)
+
+```bash
+venv\Scripts\activate
+```
+
+### 4. Install dependencies
+
+```bash
+pip install fastapi uvicorn
+```
+
+Install any additional dependencies required by the project.
+
+### 5. Start the backend
+
+```bash
+uvicorn backend.main:app --reload
+```
+
+### 6. Open API documentation
+
+Visit:
+
+http://127.0.0.1:8000/docs
+
+## 🧪 Evaluation
+
+The project includes an evaluation script and evaluation report for testing supported user intents.
+
+Run:
+
+```bash
+python evaluate.py
+```
+
+## 📊 Dataset
+
+The project uses the challenge-provided dataset containing:
+
+- 120 restaurants
+- 3,000 dishes
+- 40 sample user intents
+- 6 Indian cities
+
+## 👩‍💻 Author
+
+**Srinidhi Kathirvel**
+
+Computer and Communication Engineering
+
+GitHub: [Srinidhikathirvel](https://github.com/Srinidhikathirvel)
+
+---
+
+*Built for India AI Open Round 2 – AI Engineer Build Challenge.*
