@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twiggy Genie | AI Food Assistant</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: #10131c;
+    color: #f4f5fa;
+    min-height: 100vh;
+}
+
+header {
+    padding: 18px 25px;
+    background: #191e2b;
+    border-bottom: 1px solid #303849;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo { font-size: 23px; font-weight: bold; color: #ff9d43; }
+.status { color: #70dc9c; font-size: 13px; }
+
+.container {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr) 300px;
+    gap: 16px;
+    padding: 18px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.panel {
+    background: #191e2b;
+    border: 1px solid #303849;
+    border-radius: 13px;
+    padding: 17px;
+    min-width: 0;
+}
+
+h2 { font-size: 17px; margin-bottom: 16px; }
+h3 { font-size: 15px; margin-bottom: 10px; }
+
+input, select, button {
+    width: 100%;
+    padding: 11px;
+    margin: 7px 0;
+    border-radius: 7px;
+    border: 1px solid #3b4559;
+    background: #252c3c;
+    color: white;
+    font-size: 13px;
+}
+
+button {
+    background: #ff923b;
+    color: #171717;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover { background: #ffad69; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+.secondary {
+    background: #343d50;
+    color: white;
+}
+
+.small-btn {
+    width: auto;
+    padding: 8px 12px;
+}
+
+.hint { color: #9ca7ba; font-size: 12px; line-height: 1.6; }
+.divider { border-top: 1px solid #303849; margin: 15px 0; }
+
+.chat-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 600px;
+}
+
+#messages {
+    flex: 1;
+    min-height: 390px;
+    max-height: 520px;
+    overflow-y: auto;
+    padding: 5px;
+}
+
+.message {
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    line-height: 1.5;
+    font-size: 13px;
+    white-space: pre-wrap;
+}
+
+.bot { background: #252e40; margin-right: 20px; }
+.user { background: #563b2c; margin-left: 35px; }
+
+.chat-input {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.chat-input input { flex: 1; }
+.chat-input button { width: 85px; }
+
+.tool-log {
+    background: #111722;
+    color: #9edbb6;
+    padding: 10px;
+    margin: 8px 0;
+    font-size: 11px;
+    border-radius: 7px;
+    white-space: pre-wrap;
+}
+
+.card {
+    background: #252c3c;
+    border: 1px solid #3b4559;
+    padding: 12px;
+    border-radius: 9px;
+    margin: 10px 0;
+}
+
+.card p { font-size: 12px; color: #c0c9d8; margin: 5px 0; }
+.price { color: #ffad69; font-weight: bold; }
+
+.cart-item {
+    border-bottom: 1px solid #303849;
+    padding: 10px 0;
+    font-size: 13px;
+}
+
+.total { font-size: 20px; color: #ffad69; margin: 14px 0; }
+#profileStatus { font-size: 12px; color: #70dc9c; margin-top: 8px; }
+
+@media(max-width: 950px) {
+    .container { grid-template-columns: 1fr 1fr; }
+    .chat-panel { grid-column: 1 / -1; grid-row: 1; }
+}
+
+@media(max-width: 600px) {
+    .container { grid-template-columns: 1fr; padding: 10px; }
+    .chat-panel { grid-column: auto; grid-row: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🍔 Twiggy Genie</div>
+    <div class="status">● AI Food Assistant</div>
+</header>
+
+<div class="container">
+
+    <!-- USER PROFILE -->
+    <section class="panel">
+        <h2>👤 Your Profile</h2>
+
+        <label class="hint">Diet preference</label>
+        <select id="diet">
+            <option value="veg">Vegetarian</option>
+            <option value="nonveg">Non-Vegetarian</option>
+            <option value="jain">Jain</option>
+            <option value="eggetarian">Eggetarian</option>
+        </select>
+
+        <label class="hint">Allergens (comma separated)</label>
+        <input id="allergens" placeholder="peanuts, gluten">
+
+        <label class="hint">City</label>
+        <select id="city">
+            <option>Chennai</option>
+            <option>Bengaluru</option>
+            <option>Mumbai</option>
+            <option>Delhi</option>
+            <option>Hyderabad</option>
+            <option>Pune</option>
+        </select>
+
+        <label class="hint">Delivery address</label>
+        <input id="address" placeholder="Anna Nagar">
+
+        <label class="hint">Default budget (₹)</label>
+        <input id="budget" type="number" value="500" min="1">
+
+        <button onclick="createProfile()">Create Profile</button>
+        <p id="profileStatus">Profile not created</p>
+
+        <div class="divider"></div>
+        <h3>Restaurant Search</h3>
+        <button class="secondary" onclick="searchRestaurants()">Find Restaurants</button>
+        <button class="secondary" onclick="showMenuPrompt()">View Menu</button>
+        <p class="hint">Create your profile before ordering.</p>
+    </section>
+
+    <!-- CHAT -->
+    <section class="panel chat-panel">
+        <h2>✨ Genie Assistant</h2>
+
+        <div id="messages">
+            <div class="message bot">
+                Vanakkam! 👋 I'm Twiggy Genie.
+
+                I can help you discover restaurants, explore menus and order food safely.
+
+                First, create your profile. Then try:
+                • Find restaurants
+                • Show menu R001
+                • Add D0004
+                • View cart
+                • Checkout
+            </div>
+        </div>
+
+        <div class="chat-input">
+            <input id="chatInput" placeholder="Ask Twiggy Genie..."
+                   onkeydown="if(event.key==='Enter') sendMessage()">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </section>
+
+    <!-- CART -->
+    <section class="panel">
+        <h2>🛒 Live Cart</h2>
+        <div id="cartItems">
+            <p class="hint">Your cart is empty.</p>
+        </div>
+
+        <div class="divider"></div>
+        <div class="total" id="cartTotal">₹0</div>
+
+        <button onclick="refreshCart()" class="secondary">Refresh Cart</button>
+        <button onclick="checkout()">Preview Order</button>
+
+        <div id="confirmationArea"></div>
+    </section>
+
+</div>
+
+<script>
+const API = "http://127.0.0.1:8000/api";
+
+let token = null;
+let currentUser = null;
+let currentConfirmation = null;
+
+function addMessage(message, type = "bot") {
+    const box = document.getElementById("messages");
+    const div = document.createElement("div");
+    div.className = "message " + type;
+    div.textContent = message;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+}
+
+function addToolLog(message) {
+    const box = document.getElementById("messages");
+    const div = document.createElement("div");
+    div.className = "tool-log";
+    div.textContent = "⚙ TOOL: " + message;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+}
+
+async function apiRequest(path, method = "GET", body = null) {
+    const headers = { "Content-Type": "application/json" };
+
+    if (token) {
+        headers["Authorization"] = "Bearer " + token;
+    }
+
+    const options = { method, headers };
+
+    if (body !== null) {
+        options.body = JSON.stringify(body);
+    }
+
+    const response = await fetch(API + path, options);
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.detail || data.message || "API request failed");
+    }
+
+    return data;
+}
+
+function requireProfile() {
+    if (!token || !currentUser) {
+        addMessage("Please create your user profile first.");
+        return false;
+    }
+    return true;
+}
+
+async function createProfile() {
+    try {
+        addToolLog("POST /api/eval/token");
+
+        const allergens = document.getElementById("allergens")
+            .value.split(",")
+            .map(x => x.trim())
+            .filter(Boolean);
+
+        const body = {
+            diet: document.getElementById("diet").value,
+            allergens,
+            city: document.getElementById("city").value,
+            address: document.getElementById("address").value,
+            budget: Number(document.getElementById("budget").value)
+        };
+
+        const result = await apiRequest("/eval/token", "POST", body);
+
+        currentUser = result.user_id;
+        token = result.token;
+        currentConfirmation = null;
+
+        document.getElementById("profileStatus").textContent =
+            "✓ Profile active: " + currentUser;
+
+        addMessage("Your profile is ready! Welcome to Twiggy Genie. 🎉");
+
+    } catch (error) {
+        addMessage("Profile error: " + error.message);
+    }
+}
+
+async function searchRestaurants() {
+    if (!requireProfile()) return;
+
+    try {
+        const city = document.getElementById("city").value;
+        addToolLog("GET /api/restaurants?city=" + city);
+
+        const result = await apiRequest(
+            "/restaurants?city=" + encodeURIComponent(city)
+        );
+
+        const restaurants = Array.isArray(result)
+            ? result
+            : (result.restaurants || []);
+
+        addMessage("Restaurants found: " + restaurants.length);
+
+        restaurants.forEach(r => {
+            const text = `${r.name} (${r.id})
+Cuisine: ${r.cuisine}
+Rating: ${r.rating}
+Restaurant ID: ${r.id}`;
+            addMessage(text);
+        });
+
+    } catch (error) {
+        addMessage("Restaurant search error: " + error.message);
+    }
+}
+
+async function showMenu(id) {
+    if (!id) {
+        addMessage("Please provide a restaurant ID, for example R001.");
+        return;
+    }
+
+    try {
+        addToolLog("GET /api/menu/" + id);
+        const result = await apiRequest("/menu/" + id);
+
+        const dishes = Array.isArray(result)
+            ? result
+            : (result.dishes || []);
+
+        addMessage("Menu for " + id + " — " + dishes.length + " dishes");
+
+        dishes.forEach(d => {
+            addMessage(
+                `${d.name} | ID: ${d.id || d.dish_id}
+Price: ₹${d.price} | Type: ${d.veg_type}
+Dish ID to add: ${d.id || d.dish_id}`
+            );
+        });
+
+    } catch (error) {
+        addMessage("Menu error: " + error.message);
+    }
+}
+
+async function addDish(id) {
+    if (!requireProfile()) return;
+    if (!id) {
+        addMessage("Please provide a dish ID, for example D0004.");
+        return;
+    }
+
+    try {
+        addToolLog("POST /api/cart/add");
+
+        const result = await apiRequest("/cart/add", "POST", {
+            dish_id: id,
+            quantity: 1
+        });
+
+        addMessage(JSON.stringify(result, null, 2));
+        await refreshCart();
+
+    } catch (error) {
+        addMessage("Could not add dish: " + error.message);
+    }
+}
+
+async function refreshCart() {
+    if (!requireProfile()) return;
+
+    try {
+        addToolLog("GET /api/cart");
+        const result = await apiRequest("/cart");
+
+        const items = result.items || result.cart || [];
+        const container = document.getElementById("cartItems");
+        container.innerHTML = "";
+
+        if (items.length === 0) {
+            container.textContent = "Your cart is empty.";
+        }
+
+        items.forEach(item => {
+            const div = document.createElement("div");
+            div.className = "cart-item";
+            div.textContent =
+                `${item.name} × ${item.quantity} — ₹${item.price * item.quantity}`;
+            container.appendChild(div);
+        });
+
+        document.getElementById("cartTotal").textContent =
+            "₹" + (result.total || 0);
+
+    } catch (error) {
+        addMessage("Cart error: " + error.message);
+    }
+}
+
+async function checkout() {
+    if (!requireProfile()) return;
+
+    try {
+        addToolLog("POST /api/order/preview");
+
+        const result = await apiRequest("/order/preview", "POST", {});
+
+        if (!result.success) {
+            addMessage("Order preview failed: " + result.message);
+            return;
+        }
+
+        currentConfirmation = result.confirmation_id;
+
+        addMessage(
+            "ORDER PREVIEW\n" +
+            "Total: ₹" + result.total +
+            "\nConfirmation ID: " + currentConfirmation +
+            "\nReview the order before confirming."
+        );
+
+        const area = document.getElementById("confirmationArea");
+        area.innerHTML = "";
+
+        const button = document.createElement("button");
+        button.textContent = "Confirm & Place Order";
+        button.onclick = placeOrder;
+        area.appendChild(button);
+
+    } catch (error) {
+        addMessage("Checkout error: " + error.message);
+    }
+}
+
+async function placeOrder() {
+    if (!requireProfile()) return;
+    if (!currentConfirmation) {
+        addMessage("Please preview your order first.");
+        return;
+    }
+
+    if (!confirm("Are you sure you want to place this order?")) return;
+
+    try {
+        addToolLog("POST /api/order/place");
+
+        const result = await apiRequest("/order/place", "POST", {
+            confirmation_id: currentConfirmation
+        });
+
+        addMessage("ORDER RESULT\n" + JSON.stringify(result, null, 2));
+
+        currentConfirmation = null;
+        document.getElementById("confirmationArea").innerHTML = "";
+
+        await refreshCart();
+
+    } catch (error) {
+        addMessage("Order placement error: " + error.message);
+    }
+}
+
+function showMenuPrompt() {
+    const id = prompt("Enter restaurant ID (example: R001)");
+    if (id) showMenu(id.trim().toUpperCase());
+}
+
+
+async function sendMessage() {
+    const input = document.getElementById("chatInput");
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    input.value = "";
+    addMessage(message, "user");
+
+    const lower = message.toLowerCase();
+
+    if (lower.includes("track") || lower.includes("status")) {
+        const match = message.match(/ORD-[A-Z0-9]+/i);
+
+        if (!match) {
+            addMessage("Please provide an Order ID. Example: Track order ORD-1FFFDD05");
+            return;
+        }
+
+        if (!requireProfile()) return;
+
+        try {
+            addToolLog("GET /api/order/" + match[0].toUpperCase());
+
+            const result = await apiRequest(
+                "/order/" + match[0].toUpperCase()
+            );
+
+            addMessage("ORDER TRACKING\n" + JSON.stringify(result, null, 2));
+        } catch (error) {
+            addMessage("Tracking error: " + error.message);
+        }
+
+    } else if (lower.includes("cancel")) {
+        const match = message.match(/ORD-[A-Z0-9]+/i);
+
+        if (!match) {
+            addMessage("Please provide an Order ID. Example: Cancel order ORD-1FFFDD05");
+            return;
+        }
+
+        if (!requireProfile()) return;
+
+        if (!confirm("Are you sure you want to cancel this order?")) return;
+
+        try {
+            addToolLog("POST /api/order/" + match[0].toUpperCase() + "/cancel");
+
+            const result = await apiRequest(
+                "/order/" + match[0].toUpperCase() + "/cancel",
+                "POST",
+                {}
+            );
+
+            addMessage("CANCEL RESULT\n" + JSON.stringify(result, null, 2));
+        } catch (error) {
+            addMessage("Cancellation error: " + error.message);
+        }
+
+    } else if (lower.includes("restaurant")) {
+        await searchRestaurants();
+
+    } else if (lower.includes("menu")) {
+        const match = message.match(/R\d+/i);
+        await showMenu(match ? match[0].toUpperCase() : null);
+
+    } else if (lower.includes("add")) {
+        const match = message.match(/D\d+/i);
+        await addDish(match ? match[0].toUpperCase() : null);
+
+    } else if (lower.includes("cart")) {
+        await refreshCart();
+
+    } else if (
+        lower.includes("checkout") ||
+        lower.includes("preview")
+    ) {
+        await checkout();
+
+    } else {
+        addMessage(
+            "I can help with restaurant search, menu, cart, checkout, order tracking and cancellation.\n" +
+            "Try: Find restaurants, Show menu R001, Add D0004, View cart, Checkout, Track order ORD-XXXX, Cancel order ORD-XXXX."
+        );
+    }
+}
+
+
+</script>
+
+</body>
+</html>
