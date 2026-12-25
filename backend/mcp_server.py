@@ -1,4 +1,4 @@
-
+import os
 from mcp.server.mcpserver import MCPServer
 
 mcp = MCPServer(
@@ -96,8 +96,8 @@ def cancel_order(user_id: str, order_id: str):
 if __name__ == "__main__":
     mcp.run(
         transport="streamable-http",
-        host="127.0.0.1",
-        port=8001,
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", "8001")),
         stateless_http=True,
         json_response=True
     )
