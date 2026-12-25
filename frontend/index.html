@@ -329,10 +329,10 @@ async function createProfile() {
 
         const result = await apiRequest("/eval/token", "POST", body);
 
-        currentUser = result.user_id;
+       currentUser = result.user_id || result.profile?.user_id || "active";
         token = result.token;
         currentConfirmation = null;
-
+        
         document.getElementById("profileStatus").textContent =
             "✓ Profile active: " + currentUser;
 
