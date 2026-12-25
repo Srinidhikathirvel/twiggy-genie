@@ -29,7 +29,6 @@ app.add_middleware(
         "http://localhost:5500",
         "https://twiggy-genie-frontend-gj7y.onrender.com"
     ],
-    
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
@@ -79,13 +78,14 @@ def health():
 
 @app.post("/api/eval/token")
 def create_eval_token(request: UserRequest):
-    return create_user(
+    result = create_user(
         diet=request.diet,
         allergens=request.allergens,
         city=request.city,
         address=request.address,
         budget=request.budget
     )
+    return {"token": result["token"]}
 
 
 @app.get("/api/restaurants")
