@@ -1,8 +1,21 @@
-import secrets
 
-# Store user profiles and tokens
+import os
+import secrets
+import jwt
+
+from datetime import datetime, timedelta, timezone
+
+
+# Shared JWT secret from Render environment variables
+JWT_SECRET = os.getenv(
+    "JWT_SECRET",
+    "local-development-only-change-this-secret"
+)
+
+JWT_ALGORITHM = "HS256"
+
+# Local user storage
 users = {}
-tokens = {}
 
 
 def create_user(diet, allergens, city, address="", budget=500):
@@ -11,16 +24,25 @@ def create_user(diet, allergens, city, address="", budget=500):
     profile = {
         "user_id": user_id,
         "diet": diet.lower(),
-        "allergens": allergens,
+        "allergens": allergens or [],
         "city": city,
         "address": address,
         "budget": budget
     }
 
-    token = secrets.token_urlsafe(32)
+    # Generate a signed JWT containing the user profile
+    payload = {
+        **profile,
+        "exp": datetime.now(timezone.utc) + timedelta(days=7)
+    }
+
+    token = jwt.encode(
+        payload,
+        JWT_SECRET,
+        algorithm=JWT_ALGORITHM
+    )
 
     users[user_id] = profile
-    tokens[token] = user_id
 
     return {
         "user_id": user_id,
@@ -30,12 +52,29 @@ def create_user(diet, allergens, city, address="", budget=500):
 
 
 def get_user_by_token(token):
-    user_id = tokens.get(token)
+    try:
+        payload = jwt.decode(
+            token,
+            JWT_SECRET,
+            algorithms=[JWT_ALGORITHM]
+        )
 
-    if user_id is None:
+        user_id = payload.get("user_id")
+
+        if not user_id:
+            return None
+
+        return {
+            "user_id": user_id,
+            "diet": payload.get("diet", "veg"),
+            "allergens": payload.get("allergens", []),
+            "city": payload.get("city", ""),
+            "address": payload.get("address", ""),
+            "budget": payload.get("budget", 500)
+        }
+
+    except jwt.InvalidTokenError:
         return None
-
-    return users.get(user_id)
 
 
 def get_user_profile(user_id):
